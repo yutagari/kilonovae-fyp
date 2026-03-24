@@ -653,7 +653,7 @@ if __name__ == '__main__':
     ax2.set_xscale('log')
     ax2.set_xlabel('Time (days)')
     ax2.set_ylabel('AB magnitude @ 100 Mpc')
-    plt.title(f'Magnitudes of Blue-type Kilonova $(\kappa = 1 cm^2 g⁻¹)$')
+    plt.title(rf'Magnitudes of Blue-type Kilonova $(\kappa = 1 cm^2 g⁻¹)$')
     ax2.legend()
     ax2.grid(True)
     ax2.set_xlim([1e-2, 20])
@@ -664,7 +664,7 @@ if __name__ == '__main__':
     plt.show()
 
 
-def run_simulation(p,bands_to_fit=None):
+def run_simulation(p,bands_to_fit=None,bookkeeping = False):
     """
     Runs the kilonova simulation for given parameters
     """
@@ -746,6 +746,18 @@ def run_simulation(p,bands_to_fit=None):
     mag_curves = {}
     for band in bands_to_fit:
         mag_curves[band] = compute_mags(Final_L, R_ph, band)
+
+    T_eff = temperature(Final_L, R_ph)
+
+
+    if bookkeeping == True:
+        kn_df = pd.DataFrame({
+            'time_days': days,
+            'L_bol': Final_L,
+            'T_eff': T_eff
+        })
+
+        kn_df.to_csv("kilonova_output.csv", index=False)
 
     # Return both the time array (in days) and the magnitude dictionary
     return days, mag_curves
